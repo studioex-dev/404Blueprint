@@ -17,9 +17,15 @@ Portfolio site for **Blueprint**, the anonymous visual artist & technologist, in
 
 - Real cover imagery + film/video loops per work (current covers are generated schematics)
 - Per-work sub-pages (`/works/{slug}`) — case narratives currently live on the main page
-- Final copy for The Cost of War (marked TBC)
+- Sources for the Times / FT stats on A Problem Shared
+- Share preview image (Open Graph) + SEO tags
 - Self-hosted fonts
+- Custom domain `www.404blueprint.co` (do DNS first, *then* add the `CNAME` file)
+
+## Contact form
+
+The enquiry form posts to [Formspree](https://formspree.io) once `FORM_ENDPOINT` is set in the script (search `FORM_ENDPOINT` in `index.html`). Until then it opens the visitor's mail app with the enquiry pre-filled. Work buttons pre-select the topic and name the work in the message.
 
 ## Stack
 
-Single static `index.html` — GSAP + ScrollTrigger, Lenis smooth scroll, canvas particle system. No build step. Assets in `/assets`.
+Single static `index.html` — GSAP + ScrollTrigger, Lenis smooth scroll, canvas particle system. No build step. Libraries are vendored in `/assets/vendor` (no CDN dependency). Assets in `/assets`.

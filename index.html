@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BLUEPRINT — An anonymous study of the architectures that shape us</title>
 <meta name="description" content="Blueprint is the alias of an anonymous visual artist & technologist. Immersive installation, data visualisation, sound and spatial design — revealing the invisible architectures that shape how we think, feel, live and connect. In association with Studio EX.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='%230A0A0A' stroke='%23EDEDE8' stroke-width='1.6'%3E%3Crect x='1' y='1' width='24' height='24'/%3E%3Ccircle cx='13' cy='13' r='6' stroke='%232C6BF2'/%3E%3Cpath d='M13 1v6M13 19v6M1 13h6M19 13h6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -90,6 +91,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
   transition:opacity .9s ease,visibility .9s;
 }
 #intro.gone{opacity:0;visibility:hidden;pointer-events:none;}
+/* safety net: never trap the visitor if scripts fail to load */
+#intro{animation:intro-failsafe .6s 4.5s forwards;}
+@keyframes intro-failsafe{to{opacity:0;visibility:hidden;pointer-events:none;}}
 #intro svg{width:min(78vw,760px);height:auto;overflow:visible;}
 #intro .draw{
   stroke:var(--cyan);stroke-width:1;fill:none;opacity:.85;
@@ -299,12 +303,16 @@ section{position:relative;padding:16vh var(--pad);}
 #contact form{margin-top:7vh;max-width:640px;}
 .field{margin-bottom:44px;}
 .field label{display:block;margin-bottom:12px;}
-.field input,.field select{
+.field textarea{resize:vertical;min-height:110px;line-height:1.5;}
+#form-status.ok{color:var(--blue);}
+#form-status.err{color:var(--red);}
+.field input,.field select,.field textarea{
   width:100%;background:none;border:none;border-bottom:1px solid var(--grey-2);
   color:var(--ink);font-family:var(--font-display);font-size:20px;padding:10px 0;
   border-radius:0;outline:none;transition:border-color .3s;
 }
-.field input:focus,.field select:focus{border-color:var(--blue);}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);}
+.field .invalid{border-color:var(--red);}
 .field select{appearance:none;-webkit-appearance:none;cursor:pointer;}
 .field option{background:var(--canvas);color:var(--ink);}
 .submit-btn{
@@ -377,17 +385,17 @@ footer{
     <span class="mark-word">Blueprint</span>
   </a>
   <nav class="primary">
-    <a href="#works"><span class="roll"><span class="r-a">Works</span><span class="r-b">Works</span></span></a>
-    <a href="#about"><span class="roll"><span class="r-a">About</span><span class="r-b">About</span></span></a>
-    <a href="#studio-ex"><span class="roll"><span class="r-a">Studio EX</span><span class="r-b">Studio EX</span></span></a>
-    <a href="#contact"><span class="roll"><span class="r-a">Contact</span><span class="r-b">Contact</span></span></a>
+    <a href="#works"><span class="roll"><span class="r-a">Works</span><span class="r-b" aria-hidden="true">Works</span></span></a>
+    <a href="#about"><span class="roll"><span class="r-a">About</span><span class="r-b" aria-hidden="true">About</span></span></a>
+    <a href="#studio-ex"><span class="roll"><span class="r-a">Studio EX</span><span class="r-b" aria-hidden="true">Studio EX</span></span></a>
+    <a href="#contact"><span class="roll"><span class="r-a">Contact</span><span class="r-b" aria-hidden="true">Contact</span></span></a>
   </nav>
   <button id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
 </header>
 
 <!-- ================= OVERLAY MENU ================= -->
 <div id="menu" aria-hidden="true">
-  <button id="menu-close"><span class="roll"><span class="r-a">× Close</span><span class="r-b">× Close</span></span></button>
+  <button id="menu-close"><span class="roll"><span class="r-a">× Close</span><span class="r-b" aria-hidden="true">× Close</span></span></button>
   <a href="#works"><b>Works</b></a>
   <a href="#about">About <b>/ The Absence</b></a>
   <a href="#studio-ex">Studio <b>EX</b></a>
@@ -491,12 +499,12 @@ footer{
       </p>
       <div class="case-stats">
         <div class="odo-block">
-          <div class="odo" data-odo="1847"></div>
-          <p class="odo-label mono-cap">Live nodes</p>
+          <div class="odo" data-odo="6"></div>
+          <p class="odo-label mono-cap">Degrees of separation</p>
         </div>
         <div class="odo-block">
-          <div class="odo" data-odo="11082"></div>
-          <p class="odo-label mono-cap">Connections drawn</p>
+          <div class="odo" data-odo="3" data-suffix="D"></div>
+          <p class="odo-label mono-cap">Live social tree</p>
         </div>
       </div>
     </div>
@@ -514,20 +522,25 @@ footer{
   <div class="grid-2">
     <div>
       <div class="case-idx">02</div>
-      <p class="eyebrow" style="margin-top:12px;">Work 02 · Sculpture · Public Intervention</p>
+      <p class="eyebrow" style="margin-top:12px;">Work 02 · Interactive · Live Data Artwork · 2026</p>
     </div>
     <div class="reveal">
       <h2 class="hl" style="font-size:clamp(2rem,4.6vw,4rem);">
         <span class="hl-line"><span>The <b>Cost of War</b></span></span>
+        <span class="hl-line"><span>I choose to <b>fund the planet.</b></span></span>
       </h2>
       <p class="body-copy" style="margin-top:4vh;">
-        An anti-war body of work interrogating the economics — and the toys — of
-        conflict. A Rubik's cube in the shape of a frag grenade: the toys of
-        war-torn countries. A ledger of what conflict actually costs, rendered
-        in objects small enough to hold.
+        The money to solve our greatest crises already exists inside one year of
+        military spending.
       </p>
-      <p class="mono-cap" style="margin-top:24px;color:var(--grey-2);">Statement TBC — awaiting Blueprint's definitive text</p>
-      <a class="case-cta" href="#contact">View work →</a>
+      <p class="body-copy" style="margin-top:2vh;">
+        A live, participatory data artwork. Visitors reallocate global military
+        spending to the causes they would fund instead, then write to their head
+        of state. Each letter joins a growing global coalition and a walkable
+        public archive. Built on SIPRI, Global Peace Index, Costs of War, UNHCR
+        and World Bank data.
+      </p>
+      <a class="case-cta" href="https://studioex-creative.github.io/cost-of-war/" target="_blank" rel="noopener">Enter the live work ↗</a>
     </div>
   </div>
 </section>
@@ -549,7 +562,7 @@ footer{
         From another — as you leave — an ICBM. A gallery room reworked as a
         missile silo. Two catastrophes, one point of view apart.
       </p>
-      <a class="case-cta" href="#contact">View work →</a>
+      <a class="case-cta" href="#contact" data-work="Mutually Reassured Destruction" data-topic="Exhibition">Enquire about this work →</a>
     </div>
   </div>
 </section>
@@ -573,7 +586,7 @@ footer{
         influence. Both mirror and warning. The anonymity thesis, made physical.
       </p>
       <p class="price-tag mono-cap">£1,200 · Available</p>
-      <a class="case-cta" href="#contact">Enquire →</a>
+      <a class="case-cta" href="#contact" data-work="Identity Crisis" data-topic="Acquisition">Enquire →</a>
     </div>
   </div>
 </section>
@@ -596,7 +609,7 @@ footer{
         above a crowd at a Philippine festival — a portrait of collective care.
       </p>
       <p class="price-tag mono-cap">£1,600 · <span class="sold">Sold</span></p>
-      <a class="case-cta" href="#contact">View work →</a>
+      <a class="case-cta" href="#contact" data-work="Work Starts Here" data-topic="Commission">Commission similar →</a>
     </div>
   </div>
 </section>
@@ -624,7 +637,7 @@ footer{
       <div class="case-stats">
         <div class="odo-block">
           <div class="odo" data-odo="1" data-suffix="in 7" style="color:var(--red);"></div>
-          <p class="odo-label mono-cap">Struggle with mental health — WHO</p>
+          <p class="odo-label mono-cap">Live with a mental disorder — <a href="https://www.who.int/news-room/fact-sheets/detail/mental-disorders" target="_blank" rel="noopener" style="text-decoration:underline;">WHO, 2025</a></p>
         </div>
         <div class="odo-block">
           <div class="odo" data-odo="85" data-suffix="%" style="color:var(--red);"></div>
@@ -635,7 +648,7 @@ footer{
           <p class="odo-label mono-cap">Rise in youth admissions — FT</p>
         </div>
       </div>
-      <a class="case-cta" href="#contact" style="border-color:var(--red);color:var(--red);">View work →</a>
+      <a class="case-cta" href="#contact" data-work="A Problem Shared" data-topic="Exhibition" style="border-color:var(--red);color:var(--red);">Enquire about this work →</a>
     </div>
   </div>
 </section>
@@ -678,14 +691,14 @@ footer{
     <span class="hl-line"><span>Blueprint remains <b>anonymous.</b></span></span>
     <span class="hl-line"><span>The work <b>does not.</b></span></span>
   </h2>
-  <form action="mailto:greg@studioex.co" method="post" enctype="text/plain">
+  <form id="enquiry" novalidate>
     <div class="field">
       <label class="mono-cap" for="f-name">Name</label>
-      <input id="f-name" name="name" type="text" autocomplete="name">
+      <input id="f-name" name="name" type="text" autocomplete="name" required>
     </div>
     <div class="field">
       <label class="mono-cap" for="f-email">Email</label>
-      <input id="f-email" name="email" type="email" autocomplete="email">
+      <input id="f-email" name="email" type="email" autocomplete="email" required>
     </div>
     <div class="field">
       <label class="mono-cap" for="f-topic">How can we help?</label>
@@ -696,9 +709,16 @@ footer{
         <option>Commission</option>
       </select>
     </div>
+    <div class="field">
+      <label class="mono-cap" for="f-msg">Message</label>
+      <textarea id="f-msg" name="message" rows="4" required></textarea>
+    </div>
+    <!-- spam trap: real people never see or fill this -->
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;">
     <button class="submit-btn" type="submit">Enquire →</button>
+    <p id="form-status" class="mono-cap" role="status" aria-live="polite" style="margin-top:24px;min-height:1.6em;"></p>
   </form>
-  <p class="mono-cap" style="margin-top:6vh;">Representation &amp; production — Studio EX · greg@studioex.co</p>
+  <p class="mono-cap" style="margin-top:6vh;">Representation &amp; production — Studio EX · <a id="rep-email" href="#contact" style="color:var(--ink);">email</a></p>
 </section>
 
 <!-- ================= FOOTER ================= -->
@@ -717,9 +737,9 @@ footer{
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
 <script>
 (function(){
 "use strict";
@@ -933,7 +953,7 @@ if (reduced){ document.getElementById('hero-h2').style.opacity = 1; }
 const works = [
   { slug:'the-six-degrees', title:'The Six Degrees', tags:'Installation · Data Vis · Sound', accent:'#2C6BF2', href:'#work-01',
     cx:.50, cy:.16, w:.24 },
-  { slug:'cost-of-war', title:'The Cost of War', tags:'Sculpture · Public Intervention', accent:'#8C8455', href:'#work-02',
+  { slug:'cost-of-war', title:'The Cost of War', tags:'Interactive · Live Data', accent:'#8C8455', href:'#work-02',
     cx:.16, cy:.34, w:.20 },
   { slug:'mrd', title:'Mutually Reassured Destruction', tags:'Sculpture · Installation', accent:'#4E9B47', href:'#work-03',
     cx:.82, cy:.38, w:.21 },
@@ -1129,6 +1149,69 @@ if (!reduced){
     });
   });
 }
+
+/* ================================================================
+   CONTACT — enquiry form
+   Set FORM_ENDPOINT to a Formspree URL (https://formspree.io/f/xxxx)
+   to send in-page. Until then it falls back to opening the visitor's
+   mail app. The address is assembled here so it isn't in the HTML.
+================================================================ */
+const FORM_ENDPOINT = '';
+const REP_EMAIL = ['greg','studioex.co'].join('@');
+const repLink = document.getElementById('rep-email');
+repLink.textContent = REP_EMAIL;
+repLink.href = 'mailto:' + REP_EMAIL;
+
+const form = document.getElementById('enquiry');
+const statusEl = document.getElementById('form-status');
+const fTopic = document.getElementById('f-topic');
+const fMsg = document.getElementById('f-msg');
+
+// work buttons pre-fill the form
+document.querySelectorAll('.case-cta[data-work]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    if (btn.dataset.topic) fTopic.value = btn.dataset.topic;
+    if (!fMsg.value.trim()) fMsg.value = `Re: ${btn.dataset.work} — `;
+  });
+});
+
+function setStatus(msg, cls){ statusEl.textContent = msg; statusEl.className = 'mono-cap ' + (cls||''); }
+
+form.addEventListener('submit', async e=>{
+  e.preventDefault();
+  let ok = true;
+  form.querySelectorAll('[required]').forEach(f=>{
+    const bad = !f.value.trim() || (f.type==='email' && !f.checkValidity());
+    f.classList.toggle('invalid', bad);
+    if (bad) ok = false;
+  });
+  if (!ok){ setStatus('Please fill in every field.', 'err'); return; }
+  if (form._gotcha.value) return; // bot
+
+  const data = Object.fromEntries(new FormData(form));
+  delete data._gotcha;
+
+  if (!FORM_ENDPOINT){
+    const body = `${data.message}\n\n— ${data.name} (${data.email})`;
+    location.href = `mailto:${REP_EMAIL}?subject=${encodeURIComponent('Blueprint enquiry: '+data.topic)}&body=${encodeURIComponent(body)}`;
+    setStatus('Opening your email app…');
+    return;
+  }
+  const btn = form.querySelector('.submit-btn');
+  btn.disabled = true; setStatus('Sending…');
+  try{
+    const res = await fetch(FORM_ENDPOINT, {
+      method:'POST', headers:{ 'Accept':'application/json', 'Content-Type':'application/json' },
+      body: JSON.stringify({ ...data, _subject: 'Blueprint enquiry: ' + data.topic })
+    });
+    if (!res.ok) throw new Error(res.status);
+    form.reset();
+    setStatus('Received. Studio EX will be in touch.', 'ok');
+  } catch(err){
+    setStatus(`Couldn't send. Email ${REP_EMAIL} instead.`, 'err');
+  } finally { btn.disabled = false; }
+});
+form.querySelectorAll('[required]').forEach(f=> f.addEventListener('input', ()=> f.classList.remove('invalid')));
 
 /* ---------------- magnetic hovers ---------------- */
 if (!reduced && !isMobile){
